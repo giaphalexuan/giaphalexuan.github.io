@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#f5ecde"/>
+      <stop offset="68%" stop-color="#dfceb4"/>
+      <stop offset="100%" stop-color="#bfa583"/>
+    </radialGradient>
+    <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f0cbb0"/>
+      <stop offset="100%" stop-color="#d8a888"/>
+    </linearGradient>
+    <linearGradient id="clothGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2d3b4e"/>
+      <stop offset="100%" stop-color="#1c2635"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" fill="url(#bgGrad)"/>
+  <circle cx="128" cy="128" r="120" fill="none" stroke="#b07f60" stroke-opacity="0.16" stroke-width="1.5"/>
+  
+  
+        <path d="M24 256 C30 202 68 182 128 182 C188 182 226 202 232 256 Z" fill="url(#clothGrad)"/>
+        <path d="M98 182 L128 238 L158 182 Z" fill="#faf5ec"/>
+        <path d="M121 190 L135 190 L132 238 L128 246 L124 238 Z" fill="#7a2c29"/>
+        <path d="M92 183 L112 224 L98 256" fill="#1c2635" opacity="0.85"/>
+        <path d="M164 183 L144 224 L158 256" fill="#1c2635" opacity="0.85"/>
+        <path d="M94 183 L126 244 M162 183 L130 244" stroke="#c99b63" stroke-width="1.2" opacity="0.55"/>
+      
+  <!-- Neck -->
+  <path d="M111 160 L111 190 Q128 198 145 190 L145 160 Z" fill="#d8a888"/>
+  <path d="M111 162 Q128 175 145 162 L145 170 Q128 180 111 170 Z" fill="#b07f60" opacity="0.28"/>
+  <!-- Ears -->
+  <ellipse cx="84" cy="122" rx="5.5" ry="10" fill="#d8a888"/>
+  <ellipse cx="172" cy="122" rx="5.5" ry="10" fill="#d8a888"/>
+  <!-- Head / Face -->
+  <path d="M85 104 C85 64 171 64 171 104 C171 144 159 170 128 170 C97 170 85 144 85 104 Z" fill="url(#skinGrad)"/>
+  <!-- Cheeks -->
+  <ellipse cx="103" cy="130" rx="10" ry="6" fill="rgba(210,115,100,0.18)"/>
+  <ellipse cx="153" cy="130" rx="10" ry="6" fill="rgba(210,115,100,0.18)"/>
+  <!-- Brows -->
+  <path d="M100 108 Q111 104 121 108" fill="none" stroke="#241b17" stroke-width="2.8" stroke-linecap="round" opacity="0.88"/>
+  <path d="M135 108 Q145 104 156 108" fill="none" stroke="#241b17" stroke-width="2.8" stroke-linecap="round" opacity="0.88"/>
+  <!-- Eyes -->
+  <ellipse cx="111" cy="117" rx="5" ry="3.4" fill="#fffaf3"/>
+  <ellipse cx="145" cy="117" rx="5" ry="3.4" fill="#fffaf3"/>
+  <circle cx="111" cy="117" r="2.7" fill="#231915"/>
+  <circle cx="145" cy="117" r="2.7" fill="#231915"/>
+  <circle cx="112" cy="116.1" r="0.8" fill="#ffffff" opacity="0.85"/>
+  <circle cx="146" cy="116.1" r="0.8" fill="#ffffff" opacity="0.85"/>
+  <path d="M104 115.5 Q111 112 118 115.5" fill="none" stroke="#241b17" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M138 115.5 Q145 112 152 115.5" fill="none" stroke="#241b17" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Nose -->
+  <path d="M128 117 L126 134 Q128 137 132 135" fill="none" stroke="#b07f60" stroke-width="1.7" stroke-linecap="round" opacity="0.65"/>
+  <!-- Mouth -->
+  <path d="M118 149 Q128 151 138 149" fill="none" stroke="#b6645a" stroke-width="2.1" stroke-linecap="round"/>
+  
+  
+  
+        <path d="M84 110 C80 72 96 50 128 50 C160 50 176 72 172 110 C166 84 152 76 132 77 C114 78 96 86 84 110 Z" fill="#241b17"/>
+        <path d="M100 62 Q130 58 158 68" fill="none" stroke="#4a3830" stroke-width="2.5" opacity="0.55"/>
+      
+  
+</svg>
