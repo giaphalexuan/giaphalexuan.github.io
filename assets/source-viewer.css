@@ -1,0 +1,109 @@
+.source-viewer-controls {
+  color: var(--muted);
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  display: flex;
+}
+
+.source-viewer-controls .icon-button {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 7px;
+}
+
+.source-zoom-status {
+  text-align: center;
+  min-width: 42px;
+  font-variant-numeric: tabular-nums;
+}
+
+.source-viewer-controls .is-active {
+  color: #fff8ee;
+  background: var(--rust);
+  border-color: var(--rust);
+}
+
+.source-panzoom-viewport {
+  cursor: grab;
+  height: min(58vh, 600px);
+  overscroll-behavior: contain;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.source-panzoom-viewport.is-panning {
+  cursor: grabbing;
+}
+
+.source-panzoom-image {
+  pointer-events: none;
+  will-change: width;
+}
+
+.dialog.source-viewer-fullscreen,
+.dialog.source-fullscreen-fallback {
+  width: 100dvw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  inset: 0;
+}
+
+.dialog.source-fullscreen-fallback {
+  position: fixed;
+  z-index: 2147483647;
+}
+
+.dialog.source-viewer-fullscreen .dialog-interior,
+.dialog.source-fullscreen-fallback .dialog-interior {
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  display: flex;
+}
+
+.dialog.source-viewer-fullscreen .source-image-scroller,
+.dialog.source-fullscreen-fallback .source-image-scroller {
+  height: auto;
+  max-height: none;
+  min-height: 0;
+  flex: 1;
+}
+
+.source-fullscreen-lock {
+  overflow: hidden;
+}
+
+@media (width <= 640px) {
+  .source-toolbar {
+    align-items: stretch;
+  }
+
+  .source-pages {
+    width: 100%;
+  }
+
+  .source-pages button {
+    flex: 1;
+  }
+
+  .source-viewer-controls {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .source-viewer-controls .icon-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .source-image-scroller {
+    height: min(56vh, 600px);
+    max-height: min(56vh, 600px);
+  }
+}
