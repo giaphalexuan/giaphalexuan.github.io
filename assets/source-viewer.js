@@ -163,6 +163,11 @@ class SourceViewerController {
     this.onResize = () => {
       cancelAnimationFrame(this.resizeFrame);
       this.resizeFrame = requestAnimationFrame(() => {
+        const next = this.availableSize();
+        const prev = this.fitBase?.available;
+        if (prev && Math.abs(prev.width - next.width) < 1 && Math.abs(prev.height - next.height) < 1) {
+          return;
+        }
         if (this.zoom === 100) {
           this.resetToFit();
         }
@@ -184,7 +189,7 @@ class SourceViewerController {
     document.addEventListener("keydown", this.onDocumentKeyDown, true);
 
     this.resizeObserver = new ResizeObserver(this.onResize);
-    this.resizeObserver.observe(this.scroller);
+    this.resizeObserver.observe(this.scroller, { box: "border-box" });
   }
 
   prepareViewport() {
@@ -207,12 +212,31 @@ class SourceViewerController {
   }
 
   availableSize() {
+    // Measure from the border box so the result does not depend on whether
+    // scrollbars are currently shown. Using clientWidth/clientHeight here made
+    // the fit size feed back into scrollbar visibility and oscillate.
     const styles = getComputedStyle(this.scroller);
-    const horizontalPadding = parseFloat(styles.paddingLeft) + parseFloat(styles.paddingRight);
-    const verticalPadding = parseFloat(styles.paddingTop) + parseFloat(styles.paddingBottom);
+    const horizontalChrome =
+      parseFloat(styles.paddingLeft) + parseFloat(styles.paddingRight) +
+      parseFloat(styles.borderLeftWidth) + parseFloat(styles.borderRightWidth);
+    const verticalChrome =
+      parseFloat(styles.paddingTop) + parseFloat(styles.paddingBottom) +
+      parseFloat(styles.borderTopWidth) + parseFloat(styles.borderBottomWidth);
     return {
-      width: Math.max(1, this.scroller.clientWidth - horizontalPadding),
-      height: Math.max(1, this.scroller.clientHeight - verticalPadding),
+      width: Math.max(1, this.scroller.offsetWidth - horizontalChrome),
+      height: Math.max(1, this.scroller.offsetHeight - verticalChrome),
+    };
+  }
+
+  imageChrome() {
+    // The image is border-box with a 1px border: its CSS width includes the
+    // border, so the border must be reserved when fitting or it overflows.
+    const styles = getComputedStyle(this.image);
+    return {
+      x: parseFloat(styles.borderLeftWidth) + parseFloat(styles.borderRightWidth) +
+        parseFloat(styles.paddingLeft) + parseFloat(styles.paddingRight),
+      y: parseFloat(styles.borderTopWidth) + parseFloat(styles.borderBottomWidth) +
+        parseFloat(styles.paddingTop) + parseFloat(styles.paddingBottom),
     };
   }
 
@@ -220,16 +244,23 @@ class SourceViewerController {
     const naturalWidth = this.image.naturalWidth || 1;
     const naturalHeight = this.image.naturalHeight || 1;
     const available = this.availableSize();
-    const scale = Math.min(available.width / naturalWidth, available.height / naturalHeight);
+    const chrome = this.imageChrome();
+    const scale = Math.min(
+      Math.max(1, available.width - chrome.x) / naturalWidth,
+      Math.max(1, available.height - chrome.y) / naturalHeight,
+    );
     return {
-      width: naturalWidth * scale,
-      height: naturalHeight * scale,
+      // Floor to whole pixels so sub-pixel rounding cannot create a 1px overflow.
+      width: Math.floor(naturalWidth * scale),
+      height: Math.floor(naturalHeight * scale),
+      chrome,
       available,
     };
   }
 
   resetToFit() {
     this.zoom = 100;
+    this.setFitMode(true);
     this.fitBase = this.fitDimensions();
     this.applyZoom(100, null, true);
   }
@@ -250,8 +281,9 @@ class SourceViewerController {
       : 0.5;
 
     this.zoom = clamp(nextZoom, MIN_ZOOM, MAX_ZOOM);
-    const width = fit.width * (this.zoom / 100);
-    const height = fit.height * (this.zoom / 100);
+    this.setFitMode(this.zoom <= 100);
+    const width = fit.width * (this.zoom / 100) + fit.chrome.x;
+    const height = fit.height * (this.zoom / 100) + fit.chrome.y;
     const verticalGap = Math.max(0, (fit.available.height - height) / 2);
 
     this.image.style.width = `${width}px`;
@@ -269,6 +301,11 @@ class SourceViewerController {
       }
       this.updateControls();
     });
+  }
+
+  setFitMode(enabled) {
+    // At or below fit size nothing can overflow, so hide scrollbars entirely.
+    this.scroller.classList.toggle("is-fit", enabled);
   }
 
   updateControls() {
